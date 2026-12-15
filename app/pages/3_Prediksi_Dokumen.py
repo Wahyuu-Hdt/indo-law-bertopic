@@ -10,16 +10,27 @@ if str(ROOT_DIR) not in sys.path:
 from utils.loader import (
     load_demo_texts,
     load_demo_assignments,
+    load_demo_single_text,
 )
 from utils.preprocessing import clean_legal_text, validate_cleaned_text, MIN_WORDS
 from utils.inference import predict_document, get_mmr_keywords_for_topic
+from utils.style import (
+    inject_custom_css,
+    render_sidebar_brand,
+    render_hero,
+    render_kpi_card,
+    render_keyword_chips,
+)
 
 st.set_page_config(page_title="Prediksi Dokumen Baru", page_icon="🔮", layout="wide")
-from utils.style import inject_custom_css, render_sidebar_brand
-
 inject_custom_css()
 render_sidebar_brand()
-st.title("🔮 Prediksi Topik Dokumen Putusan")
+
+render_hero(
+    badge="Inferensi Tanpa Fit Ulang • Hold-Out 10% & Teks Baru",
+    title="🔮 Prediksi Topik Dokumen Putusan",
+    subtitle="Uji konsistensi model pada 1.071 dokumen hold-out 10% secara instan maupun live via Hugging Face Inference API, atau masukkan teks pertimbangan hukum baru.",
+)
 
 
 def render_prediction_result(
@@ -38,17 +49,19 @@ def render_prediction_result(
         st.success(f"**{label}**")
 
     c1, c2 = st.columns(2)
-    c1.metric("ID Topik", str(topic_id))
-    c2.metric("Membership Strength", f"{strength:.4f}")
+    with c1:
+        render_kpi_card("ID Topik", str(topic_id), source_note, accent="blue")
+    with c2:
+        render_kpi_card("Membership Strength", f"{strength:.4f}", "Kekuatan keanggotaan cluster HDBSCAN", accent="yellow")
 
     st.caption(
-        f"*{source_note}* | **Catatan Penting:** `membership_strength` adalah skor kekuatan keanggotaan cluster HDBSCAN, "
+        "**Catatan Penting:** `membership_strength` adalah skor kekuatan keanggotaan cluster HDBSCAN, "
         "**bukan probabilitas terkalibrasi** dan **tidak merepresentasikan tingkat akurasi atau persentase keyakinan**."
     )
 
     if keywords:
         st.markdown("**Kata Kunci MMR Topik (Top 10):**")
-        st.write(", ".join(f"`{k}`" for k in keywords))
+        render_keyword_chips(keywords)
 
 
 mode = st.radio(
@@ -59,10 +72,10 @@ mode = st.radio(
 st.divider()
 
 if mode == "Pilih dari data demo 10%":
-    df_demo_text = load_demo_texts()
+    df_demo_meta = load_demo_texts()
     df_demo_pred = load_demo_assignments()
 
-    df_merged = df_demo_text.merge(
+    df_merged = df_demo_meta.merge(
         df_demo_pred[["doc_id", "topic_final", "topic_label", "membership_strength"]],
         on="doc_id",
         how="inner",
@@ -74,8 +87,8 @@ if mode == "Pilih dari data demo 10%":
     )
     row = df_merged[df_merged["doc_id"] == selected_id].iloc[0]
 
-    # Kolom teks_bersih SUDAH bersih — jangan di-cleaning ulang
-    teks_bersih = str(row["teks_bersih"])
+    # Kolom teks_bersih diambil lazy hanya untuk 1 doc_id terpilih (hemat RAM)
+    teks_bersih = load_demo_single_text(str(selected_id))
     saved_topic = int(row["topic_final"])
     saved_label = str(row["topic_label"])
     saved_strength = float(row["membership_strength"])
