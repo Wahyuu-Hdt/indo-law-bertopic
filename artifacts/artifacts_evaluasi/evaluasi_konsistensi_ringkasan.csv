@@ -1,0 +1,13 @@
+﻿Indikator,Nilai
+Jumlah dokumen Modeling 90%,"9,632"
+Jumlah dokumen Hold-Out 10%,"1,071"
+Outlier Modeling 90%,"13.84% (1,333/9,632)"
+Outlier Hold-Out 10%,"20.73% (222/1,071)"
+Selisih Outlier (poin persentase),+6.89 pp
+Topik aktif yang muncul di Hold-Out,30/31
+Jensen-Shannon Distance (base 2),0.1171
+Jensen-Shannon Divergence (base 2),0.0137
+Total Variation Distance,0.0771
+Korelasi Spearman (rho),0.8508 (p=1.343e-09)
+Median Membership Strength 90%,1.0000
+Median Membership Strength 10%,1.0000

@@ -1,0 +1,5 @@
+﻿Metrik,Nilai,Cakupan_Dokumen,Catatan,Arah_Lebih_Baik
+DBCV,0.4658,9632,"Label -1 diperlakukan sebagai noise, bukan cluster aktif.",Mendekati 1
+Silhouette Score,0.6566,5000,Sampel berstrata dari dokumen non-outlier.,Mendekati 1
+Davies-Bouldin Index,0.3886,8299,Seluruh dokumen non-outlier.,Mendekati 0
+Rasio Outlier (-1) (%),13.84,9632,Dilaporkan sebagai karakteristik hasil clustering.,Tidak ditentukan

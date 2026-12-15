@@ -1,0 +1,32 @@
+﻿Topic,Label_Otomatis,Total_Dokumen,Dokumen_Label_Diketahui,Subklasifikasi_Dominan,Jumlah_Dominan,Purity_Persen
+0,Topik 0: narkotika golongan | shabu | nomor narkotika,4191,4162,narkotika-dan-psikotropika,4060,97.55
+1,Topik 1: anak korban | perlindungan anak | celana,662,342,anak,133,38.89
+2,Topik 2: memukul | penganiayaan | kekerasan,547,460,penganiayaan,195,42.39
+3,Topik 3: sepeda motor | motor honda | unit sepeda,417,413,pencurian,319,77.24
+4,Topik 4: obat | butir | sediaan farmasi,410,173,narkotika-dan-psikotropika,75,43.35
+5,Topik 5: lalu lintas | kecelakaan | kecelakaan lalu,211,110,kealfaan-mengakibatkan-kematianluka,46,41.82
+6,Topik 6: unit mobil | mobil toyota | toyota avanza,192,186,penipuan,74,39.78
+7,Topik 7: hp | handphone merk | hitam,162,160,pencurian,144,90.0
+8,Topik 8: judi togel | bermain judi | uang taruhan,154,151,perjudian,138,91.39
+9,Topik 9: faktur | penjualan | faktur penjualan,141,138,penggelapan,122,88.41
+10,Topik 10: kayu jati | hasil hutan | kawasan,135,109,lingkungan-hidup,52,47.71
+11,Topik 11: juta rupiah | mashudi | rupiah,92,90,penipuan,66,73.33
+12,Topik 12: korupsi | tindak korupsi | anggaran,92,90,korupsi,70,77.78
+13,Topik 13: sepeda motor | maksud menguntungkan | tenda,91,89,penipuan,48,53.93
+14,Topik 14: sertifikat | akta jual | seluas,83,80,penipuan,34,42.5
+15,Topik 15: pupuk | pita cukai | pupuk bersubsidi,77,59,lain-lain,34,57.63
+16,Topik 16: nasabah | koperasi | pinjaman,70,67,penggelapan,37,55.22
+17,Topik 17: rokok merk | rokok | memanjat,68,68,pencurian,66,97.06
+18,Topik 18: uang palsu | rupiah palsu | pecahan rp,58,56,mata-uang,18,32.14
+19,Topik 19: juta rupiah | bank mandiri | rupiah,53,53,penipuan,31,58.49
+20,Topik 20: truk | accu | justinus,49,47,pencurian,27,57.45
+21,Topik 21: usaha pertambangan | mineral batubara | pertambangan mineral,44,28,pertambangan,17,60.71
+22,Topik 22: juta rupiah | menyerahkan uang | ijazah,38,38,penipuan,31,81.58
+23,Topik 23: ayat uuri | pemidanaan terungkap | data pemidanaan,38,36,narkotika-dan-psikotropika,24,66.67
+24,Topik 24: fidusia | jaminan fidusia | penerima fidusia,34,31,lain-lain,9,29.03
+25,Topik 25: terorisme | tindak terorisme | bahan peledak,32,30,kejahatan-terhadap-keamanan-negara,20,66.67
+26,Topik 26: sumartijo | puguh sucipto | perhiasan,32,30,pencurian,27,90.0
+27,Topik 27: akta cerai | ijazah | pengadilan agama,32,30,pemalsuan,18,60.0
+28,Topik 28: perdagangan orang | tindak perdagangan | tenaga kerja,32,21,perdagangan-orang,8,38.1
+29,Topik 29: anak wiwid | ekor kambing | ayam,31,26,pencurian,16,61.54
+30,Topik 30: bahan bakar | minyak gas | jenis solar,31,22,lain-lain,9,40.91

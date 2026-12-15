@@ -1,0 +1,3 @@
+﻿Tahap,Jumlah_Topik,Topik_Dihitung_Coherence,Cakupan_Kata_Kamus,Coherence_Cv,Coherence_CNPMI,Topic_Diversity,Kata_Unik,Mean_Pairwise_Jaccard
+Sebelum MMR,31,31,310/310,0.6478,0.0209,0.9161,284/310,0.0038
+Sesudah MMR,31,31,310/310,0.6892,0.1609,0.9387,291/310,0.0029

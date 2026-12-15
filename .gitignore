@@ -1,0 +1,10 @@
+# Secrets & Environment
+.streamlit/secrets.toml
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# File model > 100 MB (dihosting di Hugging Face Hub)
+artifacts/bertopic_model.pkl

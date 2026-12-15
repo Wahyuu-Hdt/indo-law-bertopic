@@ -1,0 +1,30 @@
+﻿topic_final,topic_label,Jumlah_Dokumen,Persentase_Persen
+1,Topik 1: anak korban | perlindungan anak | celana,320,33.37
+4,Topik 4: obat | butir | sediaan farmasi,237,24.71
+5,Topik 5: lalu lintas | kecelakaan | kecelakaan lalu,101,10.53
+2,Topik 2: memukul | penganiayaan | kekerasan,87,9.07
+-1,Outlier (tidak masuk topik),55,5.74
+0,Topik 0: narkotika golongan | shabu | nomor narkotika,29,3.02
+10,Topik 10: kayu jati | hasil hutan | kawasan,26,2.71
+15,Topik 15: pupuk | pita cukai | pupuk bersubsidi,18,1.88
+21,Topik 21: usaha pertambangan | mineral batubara | pertambangan mineral,16,1.67
+28,Topik 28: perdagangan orang | tindak perdagangan | tenaga kerja,11,1.15
+30,Topik 30: bahan bakar | minyak gas | jenis solar,9,0.94
+6,Topik 6: unit mobil | mobil toyota | toyota avanza,6,0.63
+29,Topik 29: anak wiwid | ekor kambing | ayam,5,0.52
+3,Topik 3: sepeda motor | motor honda | unit sepeda,4,0.42
+24,Topik 24: fidusia | jaminan fidusia | penerima fidusia,3,0.31
+8,Topik 8: judi togel | bermain judi | uang taruhan,3,0.31
+9,Topik 9: faktur | penjualan | faktur penjualan,3,0.31
+16,Topik 16: nasabah | koperasi | pinjaman,3,0.31
+14,Topik 14: sertifikat | akta jual | seluas,3,0.31
+11,Topik 11: juta rupiah | mashudi | rupiah,2,0.21
+7,Topik 7: hp | handphone merk | hitam,2,0.21
+20,Topik 20: truk | accu | justinus,2,0.21
+18,Topik 18: uang palsu | rupiah palsu | pecahan rp,2,0.21
+13,Topik 13: sepeda motor | maksud menguntungkan | tenda,2,0.21
+12,Topik 12: korupsi | tindak korupsi | anggaran,2,0.21
+26,Topik 26: sumartijo | puguh sucipto | perhiasan,2,0.21
+25,Topik 25: terorisme | tindak terorisme | bahan peledak,2,0.21
+23,Topik 23: ayat uuri | pemidanaan terungkap | data pemidanaan,2,0.21
+27,Topik 27: akta cerai | ijazah | pengadilan agama,2,0.21
