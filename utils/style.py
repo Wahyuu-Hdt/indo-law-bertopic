@@ -12,23 +12,20 @@ def inject_custom_css():
             font-family: 'Plus Jakarta Sans', sans-serif !important;
         }
 
-        /* Latar utama cerah dan bersih */
         .stApp {
             background-color: #F8FAFC;
         }
 
-        /* Rapatkan ruang kosong berlebih di atas halaman */
         .block-container {
-            padding-top: 1.6rem !important;
+            padding-top: 1.5rem !important;
             padding-bottom: 3rem !important;
-            max-width: 1200px;
+            max-width: 1220px;
         }
 
-        /* Animasi masuk halus */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(14px);
+                transform: translateY(12px);
             }
             to {
                 opacity: 1;
@@ -36,7 +33,7 @@ def inject_custom_css():
             }
         }
 
-        /* Sidebar modern */
+        /* Sidebar */
         section[data-testid="stSidebar"] {
             background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
             border-right: 1px solid #E2E8F0;
@@ -51,26 +48,26 @@ def inject_custom_css():
             transform: translateX(3px);
         }
 
-        /* Hero Banner Biru dengan Aksen Kuning */
+        /* Hero Banner */
         .hero-banner {
             background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
-            padding: 2rem 2.25rem;
+            padding: 1.85rem 2.15rem;
             border-radius: 20px;
             color: #FFFFFF;
             box-shadow: 0 14px 32px rgba(29, 78, 216, 0.20);
             position: relative;
             overflow: hidden;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.4rem;
             animation: fadeInUp 0.45s ease-out;
         }
         .hero-banner::after {
             content: "";
             position: absolute;
-            top: -50px;
-            right: -50px;
+            top: -55px;
+            right: -55px;
             width: 220px;
             height: 220px;
-            background: radial-gradient(circle, rgba(250, 204, 21, 0.28) 0%, rgba(250, 204, 21, 0) 70%);
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.30) 0%, rgba(250, 204, 21, 0) 70%);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -81,27 +78,27 @@ def inject_custom_css():
             background: rgba(250, 204, 21, 0.18);
             border: 1px solid rgba(250, 204, 21, 0.55);
             color: #FEF08A;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: 999px;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.75rem;
         }
         .hero-title {
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 800;
             line-height: 1.2;
-            margin: 0 0 0.55rem 0;
+            margin: 0 0 0.45rem 0;
             color: #FFFFFF;
         }
         .hero-subtitle {
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             line-height: 1.55;
             color: #DBEAFE;
             margin: 0;
-            max-width: 820px;
+            max-width: 840px;
         }
 
         /* Kartu KPI Modern */
@@ -110,10 +107,10 @@ def inject_custom_css():
             border: 1px solid #E2E8F0;
             border-top: 4px solid #2563EB;
             border-radius: 16px;
-            padding: 1.15rem 1.25rem;
+            padding: 1.1rem 1.2rem;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-            animation: fadeInUp 0.55s ease-out;
+            animation: fadeInUp 0.5s ease-out;
             height: 100%;
         }
         .kpi-card.accent-yellow {
@@ -125,15 +122,15 @@ def inject_custom_css():
             border-color: #BFDBFE;
         }
         .kpi-label {
-            font-size: 0.80rem;
-            font-weight: 600;
+            font-size: 0.78rem;
+            font-weight: 700;
             color: #64748B;
             text-transform: uppercase;
             letter-spacing: 0.03em;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.3rem;
         }
         .kpi-value {
-            font-size: 1.85rem;
+            font-size: 1.75rem;
             font-weight: 800;
             color: #0F172A;
             line-height: 1.15;
@@ -141,7 +138,7 @@ def inject_custom_css():
         }
         .kpi-sub {
             display: inline-block;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             color: #1D4ED8;
             background: #EFF6FF;
@@ -154,39 +151,56 @@ def inject_custom_css():
             background: #FEF9C3;
         }
 
-        /* Kartu Konten Putih */
+        /* Kartu Konten */
         .content-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 18px;
-            padding: 1.5rem 1.65rem;
+            padding: 1.4rem 1.55rem;
             box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
-            margin-bottom: 1.1rem;
-            animation: fadeInUp 0.6s ease-out;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.55s ease-out;
         }
         .content-card h3 {
             margin-top: 0;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: #0F172A;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
         }
 
-        /* Chip Konfigurasi Pipeline */
         .pipe-item {
             background: #F8FAFC;
             border-left: 3px solid #2563EB;
             border-radius: 0 10px 10px 0;
-            padding: 0.65rem 0.9rem;
-            margin-bottom: 0.55rem;
-            font-size: 0.88rem;
+            padding: 0.6rem 0.85rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.87rem;
             color: #334155;
         }
         .pipe-item strong {
             color: #0F172A;
         }
 
-        /* Tombol Utama & Tabs lebih sleek */
+        /* Keyword pill untuk MMR */
+        .kw-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+        .kw-chip {
+            background: #EFF6FF;
+            color: #1E40AF;
+            border: 1px solid #BFDBFE;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Tombol Utama & Tabs */
         .stButton > button[kind="primary"] {
             background: linear-gradient(135deg, #1D4ED8, #2563EB) !important;
             border: none !important;
@@ -211,14 +225,13 @@ def inject_custom_css():
         .stTabs [data-baseweb="tab"] {
             border-radius: 10px !important;
             font-weight: 600 !important;
-            padding: 8px 16px !important;
+            padding: 8px 14px !important;
         }
         .stTabs [aria-selected="true"] {
             background-color: #EFF6FF !important;
             color: #1D4ED8 !important;
         }
 
-        /* Sembunyikan footer default Streamlit */
         footer {visibility: hidden;}
         </style>
         """,
@@ -245,7 +258,7 @@ def render_sidebar_brand():
                 <div style="font-size: 1.05rem; font-weight: 800; margin-top: 2px;">
                     ⚖️ BERTopic MA RI
                 </div>
-                <div style="font-size: 0.76rem; color: #DBEAFE; margin-top: 4px;">
+                <div style="font-size: 0.75rem; color: #DBEAFE; margin-top: 4px;">
                     Multilingual-E5 • UMAP • HDBSCAN • MMR
                 </div>
             </div>
@@ -281,3 +294,25 @@ def render_kpi_card(label: str, value: str, sub: str, accent: str = "blue"):
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_keyword_chips(keywords: list):
+    """Menampilkan kata kunci MMR dalam bentuk chip modern."""
+    if not keywords:
+        return
+    chips = "".join(f'<span class="kw-chip">{k}</span>' for k in keywords)
+    st.markdown(f'<div class="kw-wrap">{chips}</div>', unsafe_allow_html=True)
+
+
+def style_plotly(fig, height: int = 460):
+    """Menyeragamkan tampilan grafik Plotly agar bersih dan menyatu dengan tema."""
+    fig.update_layout(
+        height=height,
+        font=dict(family="Plus Jakarta Sans, sans-serif", color="#1E293B"),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(255,255,255,0.85)",
+        margin=dict(t=24, b=24, l=16, r=36),
+    )
+    fig.update_xaxes(showgrid=True, gridcolor="#E2E8F0", zeroline=False)
+    fig.update_yaxes(showgrid=False)
+    return fig
