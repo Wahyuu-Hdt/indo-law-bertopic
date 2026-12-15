@@ -15,6 +15,10 @@ from utils.preprocessing import clean_legal_text, validate_cleaned_text, MIN_WOR
 from utils.inference import predict_document, get_mmr_keywords_for_topic
 
 st.set_page_config(page_title="Prediksi Dokumen Baru", page_icon="🔮", layout="wide")
+from utils.style import inject_custom_css, render_sidebar_brand
+
+inject_custom_css()
+render_sidebar_brand()
 st.title("🔮 Prediksi Topik Dokumen Putusan")
 
 
