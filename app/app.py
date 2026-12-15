@@ -50,7 +50,6 @@ n_outlier_mod = int((df_mod["topic_final"] == -1).sum())
 pct_outlier_mod = (n_outlier_mod / total_mod * 100) if total_mod else 0.0
 n_outlier_demo = int((df_demo["topic_final"] == -1).sum())
 
-# 4 Kartu KPI Modern
 c1, c2, c3, c4 = st.columns(4)
 with c1:
     render_kpi_card(
@@ -81,7 +80,7 @@ with c4:
         accent="yellow",
     )
 
-st.markdown("<div style='height: 1.25rem;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height: 1.2rem;'></div>", unsafe_allow_html=True)
 
 col_left, col_right = st.columns([1.4, 1], gap="large")
 
@@ -90,7 +89,7 @@ with col_left:
         """
         <div class="content-card">
             <h3>🎯 Latar Belakang & Tujuan Penelitian</h3>
-            <p style="color:#334155; font-size:0.93rem; line-height:1.65;">
+            <p style="color:#334155; font-size:0.92rem; line-height:1.65;">
                 Dokumen putusan pidana Mahkamah Agung RI memuat bagian <strong>pertimbangan hukum</strong>
                 (<code>pertimbangan_hukum</code>) yang merangkum penilaian majelis hakim atas fakta persidangan,
                 alat bukti, dan penerapan pasal. Skala ribuan dokumen membuat pemetaan tema secara manual
@@ -128,7 +127,7 @@ with col_right:
         """
         <div class="content-card">
             <h3>🧭 Jelajahi Modul Aplikasi</h3>
-            <p style="color:#64748B; font-size:0.88rem; margin-bottom:0.6rem;">
+            <p style="color:#64748B; font-size:0.88rem; margin-bottom:0.4rem;">
                 Klik modul di bawah atau pilih dari menu sidebar sebelah kiri:
             </p>
         </div>
@@ -138,20 +137,16 @@ with col_right:
     st.page_link(
         "pages/1_Eksplorasi_Topik.py",
         label="📚 Eksplorasi Topik — Ukuran 31 topik, kata kunci MMR & contoh dokumen",
-        use_container_width=True,
     )
     st.page_link(
         "pages/2_Distribusi_Metadata.py",
         label="📊 Distribusi Metadata — Sub-klasifikasi, provinsi, pengadilan & hukuman",
-        use_container_width=True,
     )
     st.page_link(
         "pages/3_Prediksi_Dokumen.py",
         label="🔮 Prediksi Dokumen — Uji hold-out 10% (instan/live) & teks baru",
-        use_container_width=True,
     )
     st.page_link(
         "pages/4_Evaluasi.py",
         label="📈 Evaluasi Model — Coherence, Diversity, HDBSCAN, Outlier & Hold-Out",
-        use_container_width=True,
     )
