@@ -10,6 +10,10 @@ if str(ROOT_DIR) not in sys.path:
 from utils.loader import EVAL_DIR
 
 st.set_page_config(page_title="Evaluasi Model", page_icon="📈", layout="wide")
+from utils.style import inject_custom_css, render_sidebar_brand
+
+inject_custom_css()
+render_sidebar_brand()
 st.title("📈 Evaluasi Kualitas Topik & Audit Model")
 
 if not EVAL_DIR.exists():
