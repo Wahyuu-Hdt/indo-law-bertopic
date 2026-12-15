@@ -11,6 +11,10 @@ if str(ROOT_DIR) not in sys.path:
 from utils.loader import load_modeling_assignments
 
 st.set_page_config(page_title="Distribusi Metadata", page_icon="📊", layout="wide")
+from utils.style import inject_custom_css, render_sidebar_brand
+
+inject_custom_css()
+render_sidebar_brand()
 st.title("📊 Distribusi Topik Berdasarkan Metadata Putusan")
 
 df_raw = load_modeling_assignments().copy()
