@@ -15,6 +15,10 @@ from utils.loader import (
 )
 
 st.set_page_config(page_title="Eksplorasi Topik", page_icon="📚", layout="wide")
+from utils.style import inject_custom_css, render_sidebar_brand
+
+inject_custom_css()
+render_sidebar_brand()
 st.title("📚 Eksplorasi Topik Hasil Pemodelan BERTopic")
 
 df_info = load_topic_info()
