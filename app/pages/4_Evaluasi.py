@@ -8,13 +8,22 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from utils.loader import EVAL_DIR
+from utils.style import (
+    inject_custom_css,
+    render_sidebar_brand,
+    render_hero,
+    render_kpi_card,
+)
 
 st.set_page_config(page_title="Evaluasi Model", page_icon="📈", layout="wide")
-from utils.style import inject_custom_css, render_sidebar_brand
-
 inject_custom_css()
 render_sidebar_brand()
-st.title("📈 Evaluasi Kualitas Topik & Audit Model")
+
+render_hero(
+    badge="Audit Kualitas • Metrik Kuantitatif & Kualitatif",
+    title="📈 Evaluasi Kualitas Topik & Audit Model",
+    subtitle="Ringkasan performa koherensi topik (Cv & CNPMI), Topic Diversity sebelum vs sesudah MMR, validasi clustering HDBSCAN, audit outlier, serta stabilitas hold-out 10%.",
+)
 
 if not EVAL_DIR.exists():
     st.error(f"Folder evaluasi tidak ditemukan di `{EVAL_DIR}`.")
@@ -25,18 +34,17 @@ def show_csv_if_exists(filename: str, title: str):
     path = EVAL_DIR / filename
     if path.exists():
         st.markdown(f"**{title}**")
-        st.dataframe(pd.read_csv(path), use_container_width=True, hide_index=True)
+        st.dataframe(pd.read_csv(path), width="stretch", hide_index=True)
 
 
 def show_img_if_exists(filename: str, title: str, rationale: str):
     path = EVAL_DIR / filename
     if path.exists():
         st.markdown(f"**{title}**")
-        st.image(str(path), use_container_width=True)
+        st.image(str(path), width="stretch")
         st.caption(f"**Alasan pemilihan visual:** {rationale}")
 
 
-# KPI Ringkasan Evaluasi dari artefak
 q_path = EVAL_DIR / "evaluasi_kualitas_topik_ringkasan.csv"
 c_path = EVAL_DIR / "evaluasi_clustering_ringkasan.csv"
 if q_path.exists() and c_path.exists():
@@ -44,24 +52,40 @@ if q_path.exists() and c_path.exists():
     df_c = pd.read_csv(c_path)
     before = df_q[df_q["Tahap"] == "Sebelum MMR"].iloc[0]
     after = df_q[df_q["Tahap"] == "Sesudah MMR"].iloc[0]
-
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric(
-        "Topic Coherence (Cv) — MMR",
-        f"{after['Coherence_Cv']:.4f}",
-        f"+{after['Coherence_Cv'] - before['Coherence_Cv']:.4f} vs Sebelum MMR ({before['Coherence_Cv']:.4f})",
-    )
-    k2.metric(
-        "Topic Diversity — MMR",
-        f"{after['Topic_Diversity']:.4f}",
-        f"+{after['Topic_Diversity'] - before['Topic_Diversity']:.4f} ({after['Kata_Unik']} kata unik)",
-    )
     sil_val = df_c.loc[df_c["Metrik"] == "Silhouette Score", "Nilai"].iloc[0]
     dbi_val = df_c.loc[df_c["Metrik"] == "Davies-Bouldin Index", "Nilai"].iloc[0]
-    k3.metric("Silhouette Score (UMAP 5D)", f"{sil_val:.4f}", "Mendekati 1 = lebih terpisah")
-    k4.metric("Davies-Bouldin Index (DBI)", f"{dbi_val:.4f}", "Mendekati 0 = lebih kompak")
 
-st.divider()
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        render_kpi_card(
+            "Topic Coherence (Cv) — MMR",
+            f"{after['Coherence_Cv']:.4f}",
+            f"+{after['Coherence_Cv'] - before['Coherence_Cv']:.4f} vs Sebelum MMR ({before['Coherence_Cv']:.4f})",
+            accent="blue",
+        )
+    with k2:
+        render_kpi_card(
+            "Topic Diversity — MMR",
+            f"{after['Topic_Diversity']:.4f}",
+            f"+{after['Topic_Diversity'] - before['Topic_Diversity']:.4f} ({after['Kata_Unik']} kata unik)",
+            accent="yellow",
+        )
+    with k3:
+        render_kpi_card(
+            "Silhouette Score (UMAP 5D)",
+            f"{sil_val:.4f}",
+            "Mendekati 1 = lebih terpisah",
+            accent="blue",
+        )
+    with k4:
+        render_kpi_card(
+            "Davies-Bouldin Index (DBI)",
+            f"{dbi_val:.4f}",
+            "Mendekati 0 = lebih kompak",
+            accent="yellow",
+        )
+
+st.markdown("<div style='height: 1.1rem;'></div>", unsafe_allow_html=True)
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "1️⃣ Kualitas Topik & MMR",
