@@ -22,14 +22,14 @@ from utils.style import (
     render_keyword_chips,
 )
 
-st.set_page_config(page_title="Prediksi Dokumen Baru", page_icon="🔮", layout="wide")
+st.set_page_config(page_title="Prediksi Dokumen Baru", layout="wide")
 inject_custom_css()
 render_sidebar_brand()
 
 render_hero(
-    badge="Inferensi Tanpa Fit Ulang • Hold-Out 10% & Teks Baru",
-    title="🔮 Prediksi Topik Dokumen Putusan",
-    subtitle="Uji konsistensi model pada 1.071 dokumen hold-out 10% secara instan maupun live via Hugging Face Inference API, atau masukkan teks pertimbangan hukum baru.",
+    badge="Inferensi Model · Hold-Out 10% & Teks Baru",
+    title="Prediksi Topik Dokumen Putusan",
+    subtitle="Uji konsistensi model pada 1.071 dokumen hold-out 10% secara instan maupun live, atau masukkan teks pertimbangan hukum baru.",
 )
 
 
@@ -42,7 +42,7 @@ def render_prediction_result(
 ):
     if topic_id == -1:
         st.warning(
-            "⚠️ **Hasil: Outlier (-1) — Outlier (tidak masuk topik).** "
+            "Hasil: Outlier (-1) — Outlier (tidak masuk topik). "
             "Dokumen ini berada di luar wilayah kepadatan cluster HDBSCAN sehingga tidak dimasukkan ke topik mana pun."
         )
     else:
@@ -50,13 +50,13 @@ def render_prediction_result(
 
     c1, c2 = st.columns(2)
     with c1:
-        render_kpi_card("ID Topik", str(topic_id), source_note, accent="blue")
+        render_kpi_card("ID Topik", str(topic_id), source_note)
     with c2:
-        render_kpi_card("Membership Strength", f"{strength:.4f}", "Kekuatan keanggotaan cluster HDBSCAN", accent="yellow")
+        render_kpi_card("Membership Strength", f"{strength:.4f}", "Kekuatan keanggotaan cluster HDBSCAN")
 
     st.caption(
-        "**Catatan Penting:** `membership_strength` adalah skor kekuatan keanggotaan cluster HDBSCAN, "
-        "**bukan probabilitas terkalibrasi** dan **tidak merepresentasikan tingkat akurasi atau persentase keyakinan**."
+        "Catatan: membership_strength adalah skor kekuatan keanggotaan cluster HDBSCAN, "
+        "bukan probabilitas terkalibrasi dan tidak merepresentasikan persentase akurasi."
     )
 
     if keywords:
@@ -82,28 +82,27 @@ if mode == "Pilih dari data demo 10%":
     )
 
     selected_id = st.selectbox(
-        "Pilih `doc_id` dari data hold-out 10% (1.071 dokumen):",
+        "Pilih doc_id dari data hold-out 10% (1.071 dokumen):",
         df_merged["doc_id"].tolist(),
     )
     row = df_merged[df_merged["doc_id"] == selected_id].iloc[0]
 
-    # Kolom teks_bersih diambil lazy hanya untuk 1 doc_id terpilih (hemat RAM)
     teks_bersih = load_demo_single_text(str(selected_id))
     saved_topic = int(row["topic_final"])
     saved_label = str(row["topic_label"])
     saved_strength = float(row["membership_strength"])
     saved_kw = get_mmr_keywords_for_topic(saved_topic)
 
-    with st.expander("Lihat Metadata & Isi `teks_bersih` (tanpa cleaning ulang)", expanded=False):
+    with st.expander("Lihat Metadata & Isi teks_bersih (tanpa cleaning ulang)", expanded=False):
         st.caption(
-            f"**Provinsi:** `{row.get('provinsi', '-')}` | "
-            f"**Lembaga Peradilan:** `{row.get('lembaga_peradilan', '-')}` | "
-            f"**Sub-Klasifikasi:** `{row.get('sub_klasifikasi', '-')}` | "
-            f"**Lama Hukuman:** `{row.get('lama_hukuman', '-')}` hari"
+            f"Provinsi: {row.get('provinsi', '-')} | "
+            f"Lembaga Peradilan: {row.get('lembaga_peradilan', '-')} | "
+            f"Sub-Klasifikasi: {row.get('sub_klasifikasi', '-')} | "
+            f"Lama Hukuman: {row.get('lama_hukuman', '-')} hari"
         )
         st.write(teks_bersih[:2500] + ("..." if len(teks_bersih) > 2500 else ""))
 
-    st.subheader("1. Hasil Tersimpan (Instan)")
+    st.markdown('<div class="section-heading">1. Hasil Tersimpan (Instan)</div>', unsafe_allow_html=True)
     render_prediction_result(
         saved_topic,
         saved_label,
@@ -113,15 +112,14 @@ if mode == "Pilih dari data demo 10%":
     )
 
     st.divider()
-    st.subheader("2. Uji Pipeline Inferensi Penuh (Live)")
+    st.markdown('<div class="section-heading">2. Uji Pipeline Inferensi Penuh (Live)</div>', unsafe_allow_html=True)
     st.info(
-        "Tombol di bawah memproses `teks_bersih` melalui alur penuh: "
-        "**chunking token (512, overlap 32) → prefix `passage: ` → encode `multilingual-e5-base` → "
-        "mean pooling → L2-normalize → `topic_model.transform()`**. "
-        "Estimasi waktu proses: **5–20 detik** (tergantung panjang dokumen & jumlah chunk)."
+        "Tombol di bawah memproses teks_bersih melalui alur penuh: "
+        "chunking token (512, overlap 32) -> prefix 'passage: ' -> encode multilingual-e5-base -> "
+        "mean pooling -> L2-normalize -> topic_model.transform()."
     )
 
-    if st.button("🚀 Jalankan ulang prediksi", type="primary"):
+    if st.button("Jalankan Ulang Prediksi", type="primary"):
         t0 = time.time()
         with st.spinner("Menjalankan pipeline inferensi penuh (chunking -> embedding -> transform)..."):
             try:
@@ -131,7 +129,10 @@ if mode == "Pilih dari data demo 10%":
                 st.stop()
         elapsed = time.time() - t0
 
-        st.subheader(f"Hasil Prediksi Live ({elapsed:.1f} detik | {live['num_chunks']} chunk)")
+        st.markdown(
+            f'<div class="section-heading">Hasil Prediksi Live ({elapsed:.1f} detik · {live["num_chunks"]} chunk)</div>',
+            unsafe_allow_html=True,
+        )
         render_prediction_result(
             live["topic_id"],
             live["topic_label"],
@@ -142,39 +143,39 @@ if mode == "Pilih dari data demo 10%":
 
         if live["topic_id"] == saved_topic:
             st.success(
-                f"✅ **Konsisten!** Topik prediksi live (`{live['topic_id']}`) **SAMA** "
-                f"dengan hasil tersimpan (`{saved_topic}`)."
+                f"Konsisten: Topik prediksi live ({live['topic_id']}) sama "
+                f"dengan hasil tersimpan ({saved_topic})."
             )
         else:
             st.warning(
-                f"⚠️ **Berbeda:** Topik prediksi live (`{live['topic_id']}`) tidak sama dengan "
-                f"hasil tersimpan (`{saved_topic}`). Perbedaan minor dapat muncul pada dokumen di perbatasan cluster."
+                f"Berbeda: Topik prediksi live ({live['topic_id']}) tidak sama dengan "
+                f"hasil tersimpan ({saved_topic}). Perbedaan minor dapat muncul pada dokumen di perbatasan cluster."
             )
 
 else:
-    st.subheader("Tempel Teks Pertimbangan Hukum Baru")
+    st.markdown('<div class="section-heading">Tempel Teks Pertimbangan Hukum Baru</div>', unsafe_allow_html=True)
     raw_text = st.text_area(
-        "Masukkan teks mentah bagian pertimbangan hukum (akan dibersihkan dengan `clean_legal_text` & divalidasi minimal 50 kata):",
+        "Masukkan teks mentah bagian pertimbangan hukum (akan dibersihkan dengan clean_legal_text & divalidasi minimal 50 kata):",
         height=240,
         placeholder="Menimbang bahwa selanjutnya majelis hakim akan mempertimbangkan apakah berdasarkan fakta-fakta hukum...",
     )
 
-    if st.button("🔍 Bersihkan & Prediksi Topik", type="primary"):
+    if st.button("Bersihkan & Prediksi Topik", type="primary"):
         cleaned = clean_legal_text(raw_text)
         is_valid, n_words = validate_cleaned_text(cleaned, MIN_WORDS)
 
         if not is_valid:
             st.error(
-                f"Teks terlalu pendek setelah dibersihkan (**{n_words} kata**). "
-                f"Minimal **{MIN_WORDS} kata** sesuai aturan Data Preparation."
+                f"Teks terlalu pendek setelah dibersihkan ({n_words} kata). "
+                f"Minimal {MIN_WORDS} kata sesuai aturan Data Preparation."
             )
         else:
-            st.caption(f"Validasi lolos: **{n_words:,} kata** bersih siap diproses.")
+            st.caption(f"Validasi lolos: {n_words:,} kata bersih siap diproses.")
             with st.expander("Pratinjau Teks Setelah Cleaning", expanded=False):
                 st.write(cleaned[:2000] + ("..." if len(cleaned) > 2000 else ""))
 
             t0 = time.time()
-            with st.spinner("Menjalankan inferensi penuh (estimasi 5–20 detik)..."):
+            with st.spinner("Menjalankan inferensi penuh..."):
                 try:
                     res = predict_document(cleaned)
                 except Exception as exc:
@@ -182,7 +183,10 @@ else:
                     st.stop()
             elapsed = time.time() - t0
 
-            st.subheader(f"Hasil Prediksi ({elapsed:.1f} detik | {res['num_chunks']} chunk)")
+            st.markdown(
+                f'<div class="section-heading">Hasil Prediksi ({elapsed:.1f} detik · {res["num_chunks"]} chunk)</div>',
+                unsafe_allow_html=True,
+            )
             render_prediction_result(
                 res["topic_id"],
                 res["topic_label"],
