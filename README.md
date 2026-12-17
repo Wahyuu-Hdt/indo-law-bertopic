@@ -1,3 +1,13 @@
+---
+title: BERTopic Putusan Pidana MA RI
+emoji: ⚖️
+colorFrom: blue
+colorTo: yellow
+sdk: streamlit
+python_version: 3.13.18
+app_file: app/app.py
+pinned: false
+---
 # Topic Modeling BERTopic — Putusan Pidana Mahkamah Agung RI (Indo-Law)
 
 Aplikasi web interaktif berbasis **Streamlit** untuk eksplorasi topik, pemetaan distribusi metadata, audit evaluasi kualitas topik, serta prediksi topik dokumen baru pada kolom `pertimbangan_hukum` putusan pidana Mahkamah Agung RI (dataset Indo-Law).
