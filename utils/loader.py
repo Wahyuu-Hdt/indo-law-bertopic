@@ -198,3 +198,9 @@ def load_bertopic_model():
             token=get_hf_token() or None,
         )
     return BERTopic.load(model_path)
+    @st.cache_resource(show_spinner=False)
+def load_embedding_model():
+    """Memuat intfloat/multilingual-e5-base secara lokal di CPU server Space."""
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(MODEL_NAME, device="cpu")
