@@ -2,234 +2,226 @@ import streamlit as st
 
 
 def inject_custom_css():
-    """Menyuntikkan CSS modern (tema cerah biru-putih-kuning + animasi halus)."""
+    """Menyuntikkan CSS dashboard analitik modern yang bersih, minimal, dan profesional."""
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
         html, body, [class*="css"] {
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            color: #0F172A;
         }
 
+        /* Kanvas abu-abu sangat halus agar kartu putih terlihat tegas tanpa shadow berlebihan */
         .stApp {
-            background-color: #F8FAFC;
+            background-color: #F6F7F9;
         }
 
+        /* Padding atas cukup lega agar tidak terpotong toolbar Streamlit */
         .block-container {
-            padding-top: 1.5rem !important;
-            padding-bottom: 3rem !important;
-            max-width: 1220px;
+            padding-top: 2.6rem !important;
+            padding-bottom: 3.5rem !important;
+            max-width: 1240px;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Sidebar */
+        /* Sidebar bersih ala SaaS */
         section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
-            border-right: 1px solid #E2E8F0;
+            background-color: #FFFFFF;
+            border-right: 1px solid #E5E7EB;
         }
         section[data-testid="stSidebar"] a {
-            border-radius: 10px !important;
+            border-radius: 8px !important;
             margin: 2px 6px !important;
-            transition: all 0.2s ease !important;
+            font-size: 0.88rem !important;
+            font-weight: 500 !important;
+            color: #334155 !important;
+            transition: background-color 0.15s ease !important;
         }
         section[data-testid="stSidebar"] a:hover {
-            background-color: #EFF6FF !important;
-            transform: translateX(3px);
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
         }
 
-        /* Hero Banner */
-        .hero-banner {
-            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 55%, #2563EB 100%);
-            padding: 1.85rem 2.15rem;
-            border-radius: 20px;
-            color: #FFFFFF;
-            box-shadow: 0 14px 32px rgba(29, 78, 216, 0.20);
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 1.4rem;
-            animation: fadeInUp 0.45s ease-out;
+        /* Page Header (pengganti hero banner gradien) */
+        .page-header {
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
         }
-        .hero-banner::after {
-            content: "";
-            position: absolute;
-            top: -55px;
-            right: -55px;
-            width: 220px;
-            height: 220px;
-            background: radial-gradient(circle, rgba(250, 204, 21, 0.30) 0%, rgba(250, 204, 21, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(250, 204, 21, 0.18);
-            border: 1px solid rgba(250, 204, 21, 0.55);
-            color: #FEF08A;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
+        .page-kicker {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 0.75rem;
+            color: #64748B;
+            margin-bottom: 0.35rem;
         }
-        .hero-title {
-            font-size: 1.9rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin: 0 0 0.45rem 0;
-            color: #FFFFFF;
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+            color: #0F172A;
+            margin: 0 0 0.4rem 0;
         }
-        .hero-subtitle {
-            font-size: 0.94rem;
+        .page-subtitle {
+            font-size: 0.92rem;
             line-height: 1.55;
-            color: #DBEAFE;
+            color: #475569;
             margin: 0;
-            max-width: 840px;
+            max-width: 820px;
         }
 
-        /* Kartu KPI Modern */
+        /* Kartu KPI bersih & presisi */
         .kpi-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-top: 4px solid #2563EB;
-            border-radius: 16px;
-            padding: 1.1rem 1.2rem;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-            animation: fadeInUp 0.5s ease-out;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
             height: 100%;
-        }
-        .kpi-card.accent-yellow {
-            border-top-color: #FACC15;
+            transition: border-color 0.15s ease;
         }
         .kpi-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.12);
-            border-color: #BFDBFE;
+            border-color: #CBD5E1;
         }
         .kpi-label {
-            font-size: 0.78rem;
-            font-weight: 700;
+            font-size: 0.76rem;
+            font-weight: 500;
             color: #64748B;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.3rem;
-        }
-        .kpi-value {
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: #0F172A;
-            line-height: 1.15;
             margin-bottom: 0.45rem;
         }
-        .kpi-sub {
-            display: inline-block;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #1D4ED8;
-            background: #EFF6FF;
-            padding: 4px 10px;
-            border-radius: 999px;
-            line-height: 1.3;
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            color: #0F172A;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
         }
-        .kpi-card.accent-yellow .kpi-sub {
-            color: #92400E;
-            background: #FEF9C3;
+        .kpi-sub {
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: #64748B;
+            line-height: 1.35;
         }
 
-        /* Kartu Konten */
+        /* Kartu Konten & Panel */
         .content-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 18px;
-            padding: 1.4rem 1.55rem;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
             margin-bottom: 1rem;
-            animation: fadeInUp 0.55s ease-out;
         }
         .content-card h3 {
-            margin-top: 0;
-            font-size: 1.12rem;
-            font-weight: 700;
+            margin: 0 0 0.75rem 0;
+            font-size: 1.02rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
             color: #0F172A;
-            margin-bottom: 0.7rem;
+        }
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0F172A;
+            margin: 1.25rem 0 0.65rem 0;
         }
 
-        .pipe-item {
-            background: #F8FAFC;
-            border-left: 3px solid #2563EB;
-            border-radius: 0 10px 10px 0;
-            padding: 0.6rem 0.85rem;
-            margin-bottom: 0.5rem;
+        /* Item daftar spesifikasi pipeline */
+        .spec-row {
+            padding: 0.65rem 0;
+            border-bottom: 1px solid #F1F5F9;
             font-size: 0.87rem;
+            line-height: 1.5;
             color: #334155;
         }
-        .pipe-item strong {
+        .spec-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .spec-row strong {
             color: #0F172A;
+            font-weight: 600;
         }
 
-        /* Keyword pill untuk MMR */
+        /* Keyword chips minimal */
         .kw-wrap {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 0.4rem;
-            margin-bottom: 0.6rem;
+            gap: 6px;
+            margin: 0.45rem 0 0.75rem 0;
         }
         .kw-chip {
-            background: #EFF6FF;
-            color: #1E40AF;
-            border: 1px solid #BFDBFE;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
+            background: #F1F5F9;
+            color: #1E293B;
+            border: 1px solid #E2E8F0;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
         }
 
-        /* Tombol Utama & Tabs */
+        /* Tombol Utama yang tegas & elegan */
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #1D4ED8, #2563EB) !important;
-            border: none !important;
-            border-radius: 12px !important;
-            font-weight: 600 !important;
-            padding: 0.55rem 1.25rem !important;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
-            transition: all 0.2s ease !important;
+            background-color: #0F172A !important;
+            color: #FFFFFF !important;
+            border: 1px solid #0F172A !important;
+            border-radius: 8px !important;
+            font-weight: 500 !important;
+            font-size: 0.88rem !important;
+            padding: 0.5rem 1.15rem !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+            transition: background-color 0.15s ease !important;
         }
         .stButton > button[kind="primary"]:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35) !important;
+            background-color: #1E293B !important;
+            border-color: #1E293B !important;
         }
 
+        /* Tabs bersih ala underline dashboard */
         .stTabs [data-baseweb="tab-list"] {
-            gap: 8px;
-            background: #FFFFFF;
-            padding: 6px;
-            border-radius: 14px;
-            border: 1px solid #E2E8F0;
+            gap: 4px;
+            background: transparent;
+            border-bottom: 1px solid #E5E7EB;
+            padding-bottom: 0;
         }
         .stTabs [data-baseweb="tab"] {
-            border-radius: 10px !important;
-            font-weight: 600 !important;
+            border-radius: 6px 6px 0 0 !important;
+            font-size: 0.86rem !important;
+            font-weight: 500 !important;
+            color: #64748B !important;
             padding: 8px 14px !important;
         }
         .stTabs [aria-selected="true"] {
-            background-color: #EFF6FF !important;
-            color: #1D4ED8 !important;
+            background-color: transparent !important;
+            color: #0F172A !important;
+            font-weight: 600 !important;
+        }
+
+        /* Page link agar tampil seperti kartu navigasi bersih */
+        a[data-testid="stPageLink-NavLink"] {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem !important;
+            margin-bottom: 0.45rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        a[data-testid="stPageLink-NavLink"]:hover {
+            border-color: #94A3B8;
+            background: #F8FAFC;
+        }
+
+        /* Dataframe & Expander border halus */
+        div[data-testid="stExpander"] {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB !important;
+            border-radius: 8px !important;
         }
 
         footer {visibility: hidden;}
@@ -240,26 +232,23 @@ def inject_custom_css():
 
 
 def render_sidebar_brand():
-    """Menampilkan identitas aplikasi di sidebar."""
+    """Menampilkan identitas aplikasi yang minimal dan profesional di sidebar."""
     with st.sidebar:
         st.markdown(
             """
             <div style="
-                background: linear-gradient(135deg, #1E3A8A, #2563EB);
-                padding: 1rem 1.1rem;
-                border-radius: 14px;
-                color: #FFFFFF;
-                margin-bottom: 1rem;
-                border-bottom: 3px solid #FACC15;
+                padding: 0.75rem 0.5rem 1rem 0.5rem;
+                margin-bottom: 0.75rem;
+                border-bottom: 1px solid #E5E7EB;
             ">
-                <div style="font-size: 0.72rem; font-weight: 700; color: #FEF08A; letter-spacing: 0.05em;">
-                    INDO-LAW ANALYTICS
+                <div style="font-size: 0.68rem; font-weight: 600; color: #64748B; letter-spacing: 0.08em; text-transform: uppercase;">
+                    Indo-Law Analytics
                 </div>
-                <div style="font-size: 1.05rem; font-weight: 800; margin-top: 2px;">
-                    ⚖️ BERTopic MA RI
+                <div style="font-size: 1.02rem; font-weight: 700; color: #0F172A; margin-top: 2px; letter-spacing: -0.015em;">
+                    BERTopic Putusan MA RI
                 </div>
-                <div style="font-size: 0.75rem; color: #DBEAFE; margin-top: 4px;">
-                    Multilingual-E5 • UMAP • HDBSCAN • MMR
+                <div style="font-size: 0.75rem; color: #64748B; margin-top: 3px;">
+                    Multilingual-E5 · UMAP · HDBSCAN
                 </div>
             </div>
             """,
@@ -268,13 +257,13 @@ def render_sidebar_brand():
 
 
 def render_hero(badge: str, title: str, subtitle: str):
-    """Menampilkan Hero Banner gradien biru-kuning."""
+    """Menampilkan Page Header bersih bergaya dashboard analitik."""
     st.markdown(
         f"""
-        <div class="hero-banner">
-            <div class="hero-badge">✦ {badge}</div>
-            <div class="hero-title">{title}</div>
-            <p class="hero-subtitle">{subtitle}</p>
+        <div class="page-header">
+            <div class="page-kicker">{badge}</div>
+            <div class="page-title">{title}</div>
+            <p class="page-subtitle">{subtitle}</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -282,11 +271,10 @@ def render_hero(badge: str, title: str, subtitle: str):
 
 
 def render_kpi_card(label: str, value: str, sub: str, accent: str = "blue"):
-    """Menampilkan kartu KPI modern tanpa pemotongan teks."""
-    cls = "kpi-card accent-yellow" if accent == "yellow" else "kpi-card"
+    """Menampilkan kartu KPI minimal tanpa dekorasi berlebihan."""
     st.markdown(
         f"""
-        <div class="{cls}">
+        <div class="kpi-card">
             <div class="kpi-label">{label}</div>
             <div class="kpi-value">{value}</div>
             <div class="kpi-sub">{sub}</div>
@@ -297,22 +285,22 @@ def render_kpi_card(label: str, value: str, sub: str, accent: str = "blue"):
 
 
 def render_keyword_chips(keywords: list):
-    """Menampilkan kata kunci MMR dalam bentuk chip modern."""
+    """Menampilkan kata kunci MMR dalam bentuk tag bersih."""
     if not keywords:
         return
     chips = "".join(f'<span class="kw-chip">{k}</span>' for k in keywords)
     st.markdown(f'<div class="kw-wrap">{chips}</div>', unsafe_allow_html=True)
 
 
-def style_plotly(fig, height: int = 460):
-    """Menyeragamkan tampilan grafik Plotly agar bersih dan menyatu dengan tema."""
+def style_plotly(fig, height: int = 440):
+    """Menyeragamkan tampilan grafik Plotly agar bersih, tajam, dan konsisten."""
     fig.update_layout(
         height=height,
-        font=dict(family="Plus Jakarta Sans, sans-serif", color="#1E293B"),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(255,255,255,0.85)",
-        margin=dict(t=24, b=24, l=16, r=36),
+        font=dict(family="Inter, -apple-system, sans-serif", size=12, color="#334155"),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        margin=dict(t=20, b=24, l=12, r=28),
     )
-    fig.update_xaxes(showgrid=True, gridcolor="#E2E8F0", zeroline=False)
-    fig.update_yaxes(showgrid=False)
+    fig.update_xaxes(showgrid=True, gridcolor="#F1F5F9", zeroline=False, linecolor="#E2E8F0")
+    fig.update_yaxes(showgrid=False, linecolor="#E2E8F0")
     return fig
