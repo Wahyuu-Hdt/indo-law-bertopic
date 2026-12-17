@@ -22,13 +22,13 @@ from utils.style import (
     style_plotly,
 )
 
-st.set_page_config(page_title="Eksplorasi Topik", page_icon="📚", layout="wide")
+st.set_page_config(page_title="Eksplorasi Topik", layout="wide")
 inject_custom_css()
 render_sidebar_brand()
 
 render_hero(
-    badge="Eksplorasi Klaster • 31 Topik Aktif",
-    title="📚 Eksplorasi Topik Hasil Pemodelan BERTopic",
+    badge="Eksplorasi Klaster · 31 Topik Aktif",
+    title="Eksplorasi Topik Hasil Pemodelan BERTopic",
     subtitle="Bandingkan besaran klaster perkara, telusuri perbandingan kata kunci sebelum vs sesudah MMR, dan baca cuplikan dokumen representatif tiap topik.",
 )
 
@@ -43,7 +43,7 @@ if "Label_Final" not in df_view.columns:
         lambda t: "Outlier (tidak masuk topik)" if int(t) == -1 else labels_map.get(str(int(t)), f"Topik {int(t)}")
     )
 
-st.subheader("1. Proporsi & Jumlah Dokumen per Topik (Top 15 Non-Outlier)")
+st.markdown('<div class="section-heading">1. Proporsi & Jumlah Dokumen per Topik (Top 15 Non-Outlier)</div>', unsafe_allow_html=True)
 df_non_outlier = df_view[df_view["Topic"] != -1].sort_values("Count", ascending=False).head(15)
 
 fig = px.bar(
@@ -52,21 +52,20 @@ fig = px.bar(
     y="Label_Final",
     orientation="h",
     text="Count",
-    color="Count",
-    color_continuous_scale=["#93C5FD", "#2563EB", "#1E3A8A"],
+    color_discrete_sequence=["#1E3A8A"],
     labels={"Count": "Jumlah Dokumen (Data Latih 90%)", "Label_Final": ""},
 )
-fig.update_traces(textposition="outside")
-fig.update_layout(showlegend=False, coloraxis_showscale=False)
-fig = style_plotly(fig, height=500)
+fig.update_traces(textposition="outside", marker_line_width=0)
+fig.update_layout(showlegend=False)
+fig = style_plotly(fig, height=480)
 st.plotly_chart(fig, width="stretch")
 st.caption(
-    "**Alasan pemilihan visual:** *Horizontal bar chart* menjaga label topik hukum yang panjang tetap terbaca utuh tanpa terpotong serta memudahkan perbandingan besaran antar-klaster."
+    "Horizontal bar chart menjaga label topik hukum yang panjang tetap terbaca utuh tanpa terpotong serta memudahkan perbandingan besaran antar-klaster."
 )
 
 st.divider()
 
-st.subheader("2. Tabel Ringkasan Seluruh Topik & Outlier")
+st.markdown('<div class="section-heading">2. Tabel Ringkasan Seluruh Topik & Outlier</div>', unsafe_allow_html=True)
 cols_show = [
     c
     for c in ["Topic", "Label_Final", "Count", "Kata_Representatif_MMR", "Name"]
@@ -88,7 +87,7 @@ st.dataframe(
 
 st.divider()
 
-st.subheader("3. 🔍 Inspeksi Kata Kunci MMR & Contoh Dokumen")
+st.markdown('<div class="section-heading">3. Inspeksi Kata Kunci MMR & Contoh Dokumen</div>', unsafe_allow_html=True)
 topic_options = df_view["Topic"].astype(int).tolist()
 selected_topic = st.selectbox(
     "Pilih Topik:",
@@ -106,7 +105,7 @@ with c1:
     st.markdown("**Kata Kunci Representatif (MMR vs c-TF-IDF Awal)**")
     if selected_topic == -1:
         st.warning(
-            "Topik **-1** adalah kumpulan dokumen *outlier* (noise HDBSCAN) yang tidak cukup dekat "
+            "Topik -1 adalah kumpulan dokumen outlier (noise HDBSCAN) yang tidak cukup dekat "
             "dengan kepadatan cluster topik mana pun sehingga tidak memiliki representasi topik tersendiri."
         )
     elif not df_mmr.empty and {"tahap", "topic", "peringkat", "kata", "bobot_ctfidf"}.issubset(df_mmr.columns):
@@ -143,7 +142,7 @@ with c2:
     top5_ids = tuple(top5["doc_id"].astype(str).tolist())
     texts_map = load_modeling_texts_by_ids(top5_ids, max_chars=1500)
 
-    st.caption(f"Menampilkan 5 contoh teratas dari total **{len(sub_docs):,}** dokumen.")
+    st.caption(f"Menampilkan 5 contoh teratas dari total {len(sub_docs):,} dokumen.")
     for _, row in top5.iterrows():
         doc_id = str(row.get("doc_id", "-"))
         sub_klas = row.get("sub_klasifikasi", "-")
@@ -152,13 +151,13 @@ with c2:
         hukuman = row.get("lama_hukuman", "-")
         strength = row.get("membership_strength", None)
 
-        header = f"Doc ID: `{doc_id}` | {sub_klas} | {prov.upper()}"
+        header = f"Doc ID: {doc_id} · {sub_klas} · {prov.upper()}"
         if strength is not None and selected_topic != -1:
-            header += f" | Strength: {float(strength):.3f}"
+            header += f" · Strength: {float(strength):.3f}"
 
         with st.expander(header):
             st.caption(
-                f"**Lembaga Peradilan:** `{lembaga}` | **Sub-Klasifikasi:** `{sub_klas}` | "
-                f"**Lama Hukuman:** `{hukuman}` hari"
+                f"Lembaga Peradilan: {lembaga} | Sub-Klasifikasi: {sub_klas} | "
+                f"Lama Hukuman: {hukuman} hari"
             )
             st.write(texts_map.get(doc_id, "(Cuplikan teks tidak tersedia)"))
