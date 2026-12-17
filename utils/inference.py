@@ -1,21 +1,14 @@
-import time
 import numpy as np
-import requests
 
 from utils.loader import (
-    MODEL_NAME,
     MAX_SEQ_LENGTH,
     CHUNK_OVERLAP,
-    get_hf_token,
     load_tokenizer,
+    load_embedding_model,
     load_bertopic_model,
     load_json,
     load_mmr_detail,
     load_topic_info,
-)
-
-HF_FEATURE_EXTRACTION_URL = (
-    f"https://router.huggingface.co/hf-inference/models/{MODEL_NAME}/pipeline/feature-extraction"
 )
 
 
@@ -26,7 +19,6 @@ def split_document_into_chunks(
 ) -> list[str]:
     """Memecah teks panjang menjadi chunk token (maks 512 token, overlap 32)."""
     tokenizer = load_tokenizer()
-    # Cadangkan slot untuk prefix "passage: " dan special tokens
     effective_max = max_seq_length - 16
     token_ids = tokenizer.encode(str(text), add_special_tokens=False)
 
@@ -47,70 +39,21 @@ def split_document_into_chunks(
     return chunks if chunks else [str(text).strip()]
 
 
-def _extract_chunk_embeddings(prefixed_chunks: list[str]) -> np.ndarray:
-    """Memanggil HF Router pipeline/feature-extraction langsung via HTTP."""
-    token = get_hf_token()
-    if not token:
-        raise RuntimeError(
-            "HF_TOKEN belum diatur di Streamlit Secrets (Settings -> Secrets)."
-        )
-
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json",
-    }
-
-    all_vectors = []
-    batch_size = 8
-
-    for i in range(0, len(prefixed_chunks), batch_size):
-        batch = prefixed_chunks[i : i + batch_size]
-        payload = {
-            "inputs": batch,
-            "options": {"wait_for_model": True},
-        }
-
-        last_err = None
-        data = None
-        for attempt in range(3):
-            resp = requests.post(
-                HF_FEATURE_EXTRACTION_URL,
-                headers=headers,
-                json=payload,
-                timeout=90,
-            )
-            if resp.status_code == 200:
-                data = resp.json()
-                break
-            if resp.status_code in (503, 504, 429) and attempt < 2:
-                time.sleep(3)
-                last_err = f"HTTP {resp.status_code}: {resp.text[:300]}"
-                continue
-            raise RuntimeError(f"Hugging Face API error (HTTP {resp.status_code}): {resp.text[:300]}")
-
-        if data is None:
-            raise RuntimeError(last_err or "Gagal mendapatkan respons dari Hugging Face API.")
-
-        # Normalisasi dimensi output: (batch, hidden) atau (batch, seq_len, hidden)
-        for item in data:
-            arr = np.asarray(item, dtype=np.float32)
-            if arr.ndim == 2:
-                arr = arr.mean(axis=0)
-            elif arr.ndim > 2:
-                arr = arr.reshape(-1, arr.shape[-1]).mean(axis=0)
-            all_vectors.append(arr)
-
-    return np.vstack(all_vectors).astype(np.float32)
-
-
 def encode_document(text: str) -> tuple[np.ndarray, int]:
-    """Chunking -> prefix 'passage: ' -> HF API -> mean pooling -> L2-normalize."""
+    """Chunking -> prefix 'passage: ' -> SentenceTransformer lokal -> mean pooling -> L2-norm."""
     chunks = split_document_into_chunks(text)
     prefixed = [f"passage: {c}" for c in chunks]
 
-    chunk_embs = _extract_chunk_embeddings(prefixed)
-    doc_emb = chunk_embs.mean(axis=0)
+    model = load_embedding_model()
+    chunk_embs = model.encode(
+        prefixed,
+        batch_size=8,
+        normalize_embeddings=False,
+        show_progress_bar=False,
+    )
+    chunk_embs = np.asarray(chunk_embs, dtype=np.float32)
 
+    doc_emb = chunk_embs.mean(axis=0)
     norm = np.linalg.norm(doc_emb)
     if norm > 0:
         doc_emb = doc_emb / norm
@@ -142,7 +85,7 @@ def get_mmr_keywords_for_topic(topic_id: int) -> list[str]:
 
 
 def predict_document(text: str) -> dict:
-    """Pipeline inferensi penuh: encode dokumen -> topic_model.transform()."""
+    """Pipeline inferensi penuh: encode lokal -> topic_model.transform()."""
     doc_emb, num_chunks = encode_document(text)
     topic_model = load_bertopic_model()
 
