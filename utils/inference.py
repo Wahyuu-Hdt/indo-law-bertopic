@@ -15,7 +15,7 @@ from utils.loader import (
 )
 
 HF_FEATURE_EXTRACTION_URL = (
-    f"https://router.huggingface.co/hf-inference/models/{MODEL_NAME}/pipeline/feature-extraction"
+    f"https://router.huggingface.co/hf-inference/models/{indolaw-bertopic-artifacts}/pipeline/feature-extraction"
 )
 
 
