@@ -15,13 +15,13 @@ from utils.style import (
     render_kpi_card,
 )
 
-st.set_page_config(page_title="Evaluasi Model", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Evaluasi Model", layout="wide")
 inject_custom_css()
 render_sidebar_brand()
 
 render_hero(
-    badge="Audit Kualitas • Metrik Kuantitatif & Kualitatif",
-    title="📈 Evaluasi Kualitas Topik & Audit Model",
+    badge="Audit Kualitas · Metrik Kuantitatif & Kualitatif",
+    title="Evaluasi Kualitas Topik & Audit Model",
     subtitle="Ringkasan performa koherensi topik (Cv & CNPMI), Topic Diversity sebelum vs sesudah MMR, validasi clustering HDBSCAN, audit outlier, serta stabilitas hold-out 10%.",
 )
 
@@ -42,7 +42,7 @@ def show_img_if_exists(filename: str, title: str, rationale: str):
     if path.exists():
         st.markdown(f"**{title}**")
         st.image(str(path), width="stretch")
-        st.caption(f"**Alasan pemilihan visual:** {rationale}")
+        st.caption(rationale)
 
 
 q_path = EVAL_DIR / "evaluasi_kualitas_topik_ringkasan.csv"
@@ -60,48 +60,44 @@ if q_path.exists() and c_path.exists():
         render_kpi_card(
             "Topic Coherence (Cv) — MMR",
             f"{after['Coherence_Cv']:.4f}",
-            f"+{after['Coherence_Cv'] - before['Coherence_Cv']:.4f} vs Sebelum MMR ({before['Coherence_Cv']:.4f})",
-            accent="blue",
+            f"+{after['Coherence_Cv'] - before['Coherence_Cv']:.4f} vs sebelum MMR ({before['Coherence_Cv']:.4f})",
         )
     with k2:
         render_kpi_card(
             "Topic Diversity — MMR",
             f"{after['Topic_Diversity']:.4f}",
             f"+{after['Topic_Diversity'] - before['Topic_Diversity']:.4f} ({after['Kata_Unik']} kata unik)",
-            accent="yellow",
         )
     with k3:
         render_kpi_card(
             "Silhouette Score (UMAP 5D)",
             f"{sil_val:.4f}",
             "Mendekati 1 = lebih terpisah",
-            accent="blue",
         )
     with k4:
         render_kpi_card(
             "Davies-Bouldin Index (DBI)",
             f"{dbi_val:.4f}",
             "Mendekati 0 = lebih kompak",
-            accent="yellow",
         )
 
-st.markdown("<div style='height: 1.1rem;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "1️⃣ Kualitas Topik & MMR",
-    "2️⃣ Clustering & Sensitivitas",
-    "3️⃣ Audit Outlier (-1)",
-    "4️⃣ Konsistensi Hold-Out 10%",
-    "5️⃣ Keselarasan Metadata & Sampel",
+    "Kualitas Topik & MMR",
+    "Clustering & Sensitivitas",
+    "Audit Outlier (-1)",
+    "Konsistensi Hold-Out 10%",
+    "Keselarasan Metadata & Sampel",
 ])
 
 with tab1:
-    st.subheader("Perbandingan Kualitas Representasi Sebelum vs Sesudah MMR")
+    st.markdown('<div class="section-heading">Perbandingan Kualitas Representasi Sebelum vs Sesudah MMR</div>', unsafe_allow_html=True)
     show_csv_if_exists("evaluasi_kualitas_topik_ringkasan.csv", "Ringkasan Metrik Koherensi & Keberagaman Kata")
     show_img_if_exists(
         "evaluasi_kualitas_topik_mmr.png",
         "Grafik Perbandingan Skor Sebelum vs Sesudah MMR",
-        "Grouped bar chart dipilih untuk membandingkan langsung 4 metrik evaluasi (Cv, CNPMI, Topic Diversity, Mean Pairwise Jaccard) pada dua kondisi berpasangan (Sebelum vs Sesudah MMR).",
+        "Grouped bar chart membandingkan langsung 4 metrik evaluasi (Cv, CNPMI, Topic Diversity, Mean Pairwise Jaccard) sebelum dan sesudah MMR.",
     )
     c1, c2 = st.columns(2)
     with c1:
@@ -110,7 +106,7 @@ with tab1:
         show_csv_if_exists("evaluasi_topik_overlap_jaccard.csv", "Pasangan Topik dengan Overlap Kata Tertinggi (Jaccard)")
 
 with tab2:
-    st.subheader("Evaluasi Struktur Cluster HDBSCAN & Uji Sensitivitas Parameter")
+    st.markdown('<div class="section-heading">Evaluasi Struktur Cluster HDBSCAN & Uji Sensitivitas Parameter</div>', unsafe_allow_html=True)
     show_csv_if_exists("evaluasi_clustering_ringkasan.csv", "Ringkasan Metrik Validasi Internal Clustering (DBCV, Silhouette, DBI)")
     c1, c2 = st.columns(2)
     with c1:
@@ -119,19 +115,19 @@ with tab2:
         show_csv_if_exists("evaluasi_sensitivitas_hdbscan.csv", "Uji Sensitivitas Parameter HDBSCAN (ARI vs Model Final)")
 
 with tab3:
-    st.subheader("Audit Dokumen Outlier (-1)")
+    st.markdown('<div class="section-heading">Audit Dokumen Outlier (-1)</div>', unsafe_allow_html=True)
     col_a, col_b = st.columns(2)
     with col_a:
         show_img_if_exists(
             "evaluasi_distribusi_outlier.png",
             "Proporsi Dokumen Outlier (-1) vs Masuk Topik",
-            "Bar chart dua kategori dipilih untuk menonjolkan perbandingan proporsi dokumen yang terklaster (86,16%) vs noise HDBSCAN (13,84%).",
+            "Bar chart dua kategori menonjolkan perbandingan proporsi dokumen terklaster (86,16%) vs noise HDBSCAN (13,84%).",
         )
     with col_b:
         show_img_if_exists(
             "evaluasi_outlier_cosine_hist.png",
             "Distribusi Cosine Similarity ke Centroid Topik",
-            "Histogram overlapping density dipilih untuk memperlihatkan pergeseran distribusi kemiripan semantik antara dokumen ber-topik dan dokumen outlier.",
+            "Histogram overlapping density memperlihatkan pergeseran distribusi kemiripan semantik antara dokumen ber-topik dan dokumen outlier.",
         )
     show_csv_if_exists("evaluasi_outlier_ringkasan.csv", "Ringkasan Jumlah Outlier")
     show_csv_if_exists("evaluasi_outlier_cosine_stats.csv", "Statistik Cosine Similarity ke Centroid")
@@ -141,22 +137,22 @@ with tab3:
     show_csv_if_exists("evaluasi_outlier_sampel.csv", "Sampel 10 Dokumen Outlier (-1)")
 
 with tab4:
-    st.subheader("Stabilitas Distribusi Topik: Modeling 90% vs Hold-Out 10%")
+    st.markdown('<div class="section-heading">Stabilitas Distribusi Topik: Modeling 90% vs Hold-Out 10%</div>', unsafe_allow_html=True)
     show_csv_if_exists("evaluasi_konsistensi_ringkasan.csv", "Ringkasan Konsistensi Hold-Out 10%")
     show_img_if_exists(
         "evaluasi_konsistensi_distribusi.png",
         "Perbandingan Proporsi Topik pada Modeling 90% vs Hold-Out 10%",
-        "Grouped bar chart antar-ID topik dipilih untuk memverifikasi apakah proporsi tema pada data uji hold-out 10% mengikuti pola data latih 90% tanpa kebocoran data.",
+        "Grouped bar chart antar-ID topik memverifikasi apakah proporsi tema pada data uji hold-out 10% mengikuti pola data latih 90%.",
     )
     show_csv_if_exists("evaluasi_konsistensi_per_topik.csv", "Rincian Proporsi & Selisih Persentase per Topik")
 
 with tab5:
-    st.subheader("Keselarasan Topik dengan Sub-Klasifikasi & Inspeksi Kualitatif")
+    st.markdown('<div class="section-heading">Keselarasan Topik dengan Sub-Klasifikasi & Inspeksi Kualitatif</div>', unsafe_allow_html=True)
     show_csv_if_exists("evaluasi_alignment_subklasifikasi.csv", "Metrik Keselarasan Eksternal (NMI, ARI, Homogeneity, Completeness, V-Measure)")
     show_img_if_exists(
         "evaluasi_heatmap_topik_subklasifikasi.png",
         "Heatmap Keselarasan Top-15 Topik terhadap Top-12 Sub-Klasifikasi",
-        "Heatmap beranotasi persentase dipilih untuk menunjukkan kemurnian pemetaan topik semantik terhadap kategori perkara resmi Mahkamah Agung.",
+        "Heatmap beranotasi persentase menunjukkan kemurnian pemetaan topik semantik terhadap kategori perkara resmi Mahkamah Agung.",
     )
     show_csv_if_exists("evaluasi_purity_per_topik.csv", "Purity Sub-Klasifikasi Dominan per Topik")
     show_csv_if_exists("evaluasi_pemetaan_tidak_diketahui.csv", "Pemetaan Dokumen Berlabel 'tidak-diketahui' ke Topik")
