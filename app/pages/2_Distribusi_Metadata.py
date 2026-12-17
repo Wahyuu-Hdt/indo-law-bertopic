@@ -17,19 +17,19 @@ from utils.style import (
     style_plotly,
 )
 
-st.set_page_config(page_title="Distribusi Metadata", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Distribusi Metadata", layout="wide")
 inject_custom_css()
 render_sidebar_brand()
 
 render_hero(
-    badge="Analisis Silang • Metadata Perkara",
-    title="📊 Distribusi Topik Berdasarkan Metadata Putusan",
+    badge="Analisis Silang · Metadata Perkara",
+    title="Distribusi Topik Berdasarkan Metadata Putusan",
     subtitle="Peta keterkaitan topik semantik terhadap sub-klasifikasi tindak pidana, sebaran wilayah provinsi, lembaga peradilan, dan durasi vonis hukuman.",
 )
 
 df_raw = load_modeling_assignments()
 
-st.sidebar.header("Filter Metadata")
+st.sidebar.markdown("**Filter Metadata**")
 include_outlier = st.sidebar.checkbox("Sertakan Outlier (-1)", value=False)
 mask = pd.Series(True, index=df_raw.index)
 if not include_outlier:
@@ -57,22 +57,20 @@ if df.empty:
     st.warning("Tidak ada dokumen yang cocok dengan kombinasi filter saat ini. Silakan longgarkan filter di sidebar.")
     st.stop()
 
-# Ringkasan Filter KPI
 lama_num = pd.to_numeric(df["lama_hukuman"], errors="coerce")
 med_huk = f"{lama_num.median():,.0f} hari" if lama_num.notna().any() else "-"
 
 k1, k2, k3 = st.columns(3)
 with k1:
-    render_kpi_card("Dokumen Terfilter", f"{len(df):,}", f"Dari {len(df_raw):,} dokumen latih", accent="blue")
+    render_kpi_card("Dokumen Terfilter", f"{len(df):,}", f"Dari {len(df_raw):,} dokumen latih")
 with k2:
-    render_kpi_card("Pengadilan Tercakup", f"{df['lembaga_peradilan'].nunique()} PN", f"{df['provinsi'].nunique()} provinsi aktif", accent="yellow")
+    render_kpi_card("Pengadilan Tercakup", f"{df['lembaga_peradilan'].nunique()} PN", f"{df['provinsi'].nunique()} provinsi aktif")
 with k3:
-    render_kpi_card("Median Lama Hukuman", med_huk, f"Sub-klasifikasi unik: {df['sub_klasifikasi'].nunique()}", accent="blue")
+    render_kpi_card("Median Lama Hukuman", med_huk, f"Sub-klasifikasi unik: {df['sub_klasifikasi'].nunique()}")
 
-st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
-# 1. Topik x Sub-Klasifikasi (Heatmap)
-st.subheader("1. Topik × Sub-Klasifikasi Tindak Pidana (Top 10 × Top 10)")
+st.markdown('<div class="section-heading">1. Topik × Sub-Klasifikasi Tindak Pidana (Top 10 × Top 10)</div>', unsafe_allow_html=True)
 top_topics = df["topic_label"].value_counts().head(10).index
 top_subs = df["sub_klasifikasi"].value_counts().head(10).index
 ct_sub = pd.crosstab(
@@ -83,13 +81,13 @@ fig_heat = px.imshow(
     ct_sub,
     text_auto=True,
     aspect="auto",
-    color_continuous_scale="YlGnBu",
+    color_continuous_scale="Blues",
     labels=dict(x="Sub-Klasifikasi", y="Topik", color="Jumlah Dokumen"),
 )
-fig_heat = style_plotly(fig_heat, height=500)
+fig_heat = style_plotly(fig_heat, height=480)
 st.plotly_chart(fig_heat, width="stretch")
 st.caption(
-    "**Alasan pemilihan visual:** *Heatmap* dipilih untuk tabulasi silang dua variabel kategorikal berkardinalitas tinggi agar keselarasan dominan langsung terbaca dari gradasi warna."
+    "Heatmap digunakan untuk tabulasi silang dua variabel kategorikal berkardinalitas tinggi agar keselarasan dominan langsung terbaca dari gradasi warna."
 )
 
 st.divider()
@@ -97,7 +95,7 @@ st.divider()
 col1, col2 = st.columns(2, gap="large")
 
 with col1:
-    st.subheader("2. Distribusi per Provinsi")
+    st.markdown('<div class="section-heading">2. Distribusi per Provinsi</div>', unsafe_allow_html=True)
     prov_counts = df["provinsi"].value_counts().reset_index()
     prov_counts.columns = ["Provinsi", "Jumlah Dokumen"]
     fig_prov = px.bar(
@@ -105,19 +103,15 @@ with col1:
         x="Provinsi",
         y="Jumlah Dokumen",
         text="Jumlah Dokumen",
-        color="Provinsi",
-        color_discrete_sequence=["#1D4ED8", "#2563EB", "#3B82F6", "#FACC15", "#0EA5E9"],
+        color_discrete_sequence=["#1E3A8A"],
     )
     fig_prov.update_traces(textposition="outside")
     fig_prov.update_layout(showlegend=False)
-    fig_prov = style_plotly(fig_prov, height=400)
+    fig_prov = style_plotly(fig_prov, height=380)
     st.plotly_chart(fig_prov, width="stretch")
-    st.caption(
-        "**Alasan pemilihan visual:** *Vertical bar chart* efektif untuk membandingkan kategori berjumlah sedikit (5 provinsi) dengan label pendek."
-    )
 
 with col2:
-    st.subheader("3. Top 10 Lembaga Peradilan")
+    st.markdown('<div class="section-heading">3. Top 10 Lembaga Peradilan</div>', unsafe_allow_html=True)
     lemb_counts = df["lembaga_peradilan"].value_counts().head(10).reset_index()
     lemb_counts.columns = ["Lembaga Peradilan", "Jumlah Dokumen"]
     fig_lemb = px.bar(
@@ -126,18 +120,15 @@ with col2:
         y="Lembaga Peradilan",
         orientation="h",
         text="Jumlah Dokumen",
-        color_discrete_sequence=["#2563EB"],
+        color_discrete_sequence=["#334155"],
     )
     fig_lemb.update_traces(textposition="outside")
-    fig_lemb = style_plotly(fig_lemb, height=400)
+    fig_lemb = style_plotly(fig_lemb, height=380)
     st.plotly_chart(fig_lemb, width="stretch")
-    st.caption(
-        "**Alasan pemilihan visual:** *Horizontal bar chart* menjaga nama pengadilan negeri tetap lurus dan mudah dibaca."
-    )
 
 st.divider()
 
-st.subheader("4. Distribusi Lama Hukuman (Hari) pada Top 10 Topik")
+st.markdown('<div class="section-heading">4. Distribusi Lama Hukuman (Hari) pada Top 10 Topik</div>', unsafe_allow_html=True)
 df_huk = df.loc[df["topic_label"].isin(top_topics) & lama_num.notna(), ["topic_label"]].copy()
 df_huk["lama_hukuman_num"] = lama_num.loc[df_huk.index]
 
@@ -147,11 +138,11 @@ fig_box = px.box(
     y="topic_label",
     orientation="h",
     points=False,
-    color_discrete_sequence=["#1D4ED8"],
+    color_discrete_sequence=["#1E3A8A"],
     labels={"lama_hukuman_num": "Lama Hukuman (Hari)", "topic_label": ""},
 )
-fig_box = style_plotly(fig_box, height=480)
+fig_box = style_plotly(fig_box, height=460)
 st.plotly_chart(fig_box, width="stretch")
 st.caption(
-    "**Alasan pemilihan visual:** *Boxplot* merangkum median, kuartil (Q25–Q75), dan rentang variasi durasi vonis pidana tanpa terdistorsi nilai ekstrem."
+    "Boxplot merangkum median, kuartil (Q25–Q75), dan rentang variasi durasi vonis pidana tanpa terdistorsi nilai ekstrem."
 )
